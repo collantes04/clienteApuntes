@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Objeto navigator</title>
+</head>
+<body>
+    <p id="navegador"></p>
+
+    <script>
+        "use strict";
+
+        let texto = "";
+        //online: navegador online/offline
+        texto += `<br>Online/Offline: ${navigator.onLine}`;
+
+        //language: idioma
+
+        texto += `<br>Idioma: ${navigator.language}`;
+
+        //cookieEnable: cookies activas
+        texto += `<br>Cookies: ${navigator.cookieEnabled}`;
+
+        //userAgent: cabecera user-agent que devuelve el navegador servidor
+        texto += `<br>User agent: ${navigator.userAgent}`;
+
+        //Metodo navigator.geolocacion
+        
+        function exito(position){
+            console.log(`Latitud: ${position.coords.latitude}, Longitud: ${position.coords.longitude}`);
+        }
+
+        function error(){
+            console.log("No se pudo obtener la ubicación del usuario");
+        }
+
+        document.getElementById("navegador").innerHTML = texto;
+
+        navigator.geolocation.getCurrentPosition(exito, error);
+
+    </script>
+</body>
+</html>

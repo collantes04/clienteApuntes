@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Objeto window</title>
+</head>
+<body>
+    <p id="ventana"></p>
+    <script>
+        "use strict";
+
+        //PROPIEDADES BÁSICAS DE LAS VENTANAS (WINDOW)
+
+        window.name = "Mi ventana";
+        let texto = "";
+
+        //Nombre de la ventana
+        texto += "<br>Nombre: " + window.name;
+        
+        //Tamaño de la ventana del navegador con toolbar y scroll
+        texto += "<br>Ancho externo: " + window.outerWidth;
+        texto += "<br>Alto externo: " + window.outerHeight;
+
+        //Scroll horizontal y vertical
+        texto += "<br>Scroll horizontal: " + window.pageXOffset;
+        texto += "<br>Scroll vertical: " + window.pageYOffset;
+
+        //Distancia de la esquina superior izquierda
+        texto += "<br>Distancia desde la izquierda: " + window.screenX;
+        texto += "<br>Distancia desde arriba: " + window.screenY;
+
+        document.getElementById("ventana").innerHTML = texto;
+
+        //MÉTODOS WINDOW IMPORTANTES
+        //open(URL, nombre, especificaciones)
+        let ventana;
+        function abrirVentana(){
+            ventana = window.open("http://iesfernandoaguilar.es/", "", "_parent,witdh=500, height=500");
+            ventana.document.write("<h1>Mi nueva ventana</h1>")
+        }
+
+        function cerrarVentana(){
+            ventana.close();
+        }
+
+        //resizeBy(<nºpix> ancho, <nºpix> alto)
+        
+        function redimensionar(){
+            ventana.resizeBy(-10,-10);
+        }
+
+        function tamanyoVentana(){
+            ventana.resizeTo(100, 100);
+        }
+
+    </script>
+
+    <button onclick="abrirVentana()">Abrir ventana</button>
+    <button onclick="cerrarVentana()">Cerrar</button>
+    <button onclick="redimensionar()">Redimensionar ventana</button>
+    <button onclick="tamanyoVentana()">Cambio tamaño ventana</button>
+</body>
+</html>

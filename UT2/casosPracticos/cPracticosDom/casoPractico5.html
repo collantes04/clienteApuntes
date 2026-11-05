@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Caso práctico 5</title>
+</head>
+<body onload="main()">
+    <script>
+        "use strict";
+
+        const MIN = 2000;
+        const MAX = 5000;
+        const INN_HEIGHT = window.innerHeight-100; //alto
+        const INN_WITDH  = window.innerWidth-100; //ancho
+        
+
+        function main(){
+            document.body.innerHTML = ` <h1>Juego de reacción</h1>
+                        <div id="divMain">
+                            <p>Haz clic en "Iniciar" para comenzar</p>
+                            <button onclick="botonInicio()" id="botonInicio">Iniciar</button>
+                        </div>`
+        }
+
+
+        function botonInicio(){
+            const boton = document.getElementById("botonInicio");
+            const div = document.getElementById("divMain");
+
+            boton.style.display = "none";
+            
+            let intervalo = Math.floor(Math.random() * (MAX-MIN+1)+MIN);
+            div.innerHTML = `<span>Espera... El botón aparecerá pronto</span>`
+            setTimeout(function(){
+                juegoEjecutar()
+            }, intervalo);
+        }
+
+        
+        function juegoEjecutar(){
+            const div = document.getElementById("divMain");
+
+            let top = Math.floor(Math.random() * INN_HEIGHT);
+            let left = Math.floor(Math.random() * INN_WITDH);
+            div.innerHTML = `<span>¡RÁPIDO! Haz clic en el botón verde</span>`
+            let b = document.createElement("button");
+            b.id = "botonJuego";
+            b.textContent = "¡HAZ CLICK AHORA!";
+            b.style.cssText = `position: absolute; top: ${top}px; left: ${left}; font-size: 18px; padding: 20px 40px; background-color: green; color: azure;`
+            div.appendChild(b);
+            let inicio = new Date();
+            b.onclick = () => reaccion(inicio);
+        }
+        
+        function reaccion(inicio){
+            const botonJuego = document.getElementById("botonJuego");
+            const div = document.getElementById("divMain");
+
+            let fin = new Date();
+            botonJuego.style.display = "none";
+            let string = `¡Tu tiempo de reacción fue: ${fin-inicio} ms!`;
+            div.innerHTML = `<p>${string}</p>`;
+            div.innerHTML += `<button onclick=main()>Jugar de nuevo</button>`
+            
+        }
+        
+
+
+    </script>
+</body>
+</html>

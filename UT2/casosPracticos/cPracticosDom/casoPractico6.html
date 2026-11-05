@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso practico 6</title>
+</head>
+<body>
+    <h1>Temporizador 5 minutos</h1>
+
+    <form action="">
+        <input type="number" placeholder="Minutos" id="minuto" min="0" max="5" style="width: 10%;">
+        <input type="number" placeholder="Segundos" id="segundos" min="0" max="59" style="width: 10%;">
+    </form>
+
+    <br>
+    <div>
+        <button id="inicio">Iniciar</button>
+        <button id="pausa" onclick="altPausar()">Pausar</button>
+        <button id="reset">Resetear</button>
+        <h1 id="contadorVer">00:00</h1>
+    </div>
+
+    <script>
+        "use strict";
+        const inicio = document.getElementById("inicio");
+        const pausa = document.getElementById("pausa");
+        const reset = document.getElementById("reset");
+        let estado = false;
+
+                    
+        inicio.addEventListener(("click"), iniciar);
+        reset.addEventListener(("click"), resetear);
+        let cont = setInterval(() => {});
+
+        function iniciar(){
+            const minuto = parseInt(document.getElementById("minuto").value);
+            const segundos = parseInt(document.getElementById("segundos").value);
+            const contador = document.getElementById("contadorVer");
+
+            let sec = (minuto * 60) + segundos;
+            let strMin = ""+minuto.value;
+            let strSec = ""+segundos.value;
+
+            cont = setInterval(() => {
+                if(sec <= 0){
+                    contador.innerHTML = "¡TIEMPO!";
+                    clearInterval(cont);
+                    return;
+                }
+
+                let min = parseInt(sec/60);
+                let segun = sec%60;
+                let mStr = ""+min;
+                let sStr = ""+segun;
+                let cadena = mStr.padStart(2, "0")+":"+sStr.padStart(2, "0");
+                sec--;
+
+                contador.innerHTML = cadena;
+
+                
+            }, 1000);
+
+        }
+
+        function altPausar(){
+            if(estado){
+                reanudar();
+                estado = false;
+            } else {
+                clearInterval(cont);
+                estado = true;
+            }
+        }
+
+        function reanudar(){
+            let contador = document.getElementById("contadorVer");
+            let cadenaAll= contador.textContent;
+            let spl = cadenaAll.split(":");
+            let sec = (parseInt(spl[0])*60) + parseInt(spl[1]);
+            cont = setInterval(() => {
+                if(sec <= 0){
+                    contador.innerHTML = "¡TIEMPO!";
+                    clearInterval(cont);
+                    return;
+                }
+
+                let min = parseInt(sec/60);
+                let segun = sec%60;
+                let mStr = ""+min;
+                let sStr = ""+segun;
+                let cadena = mStr.padStart(2, "0")+":"+sStr.padStart(2, "0");
+                sec--;
+
+                contador.innerHTML = cadena;
+
+                
+            }, 1000);
+
+            return false;
+        }
+
+        function resetear(){
+            clearInterval(cont);
+            document.getElementById("contadorVer").textContent = "00:00";
+        }
+
+    </script>
+</body>
+</html>

@@ -10,11 +10,7 @@
     <script>
         "use strict";
         let fecha = prompt("Introduce una fecha (por ejemplo, año-mes-dia):");
-        let arr = fecha.split("-")
-        let date = new Date();
-        date.setFullYear(parseInt(arr[0]));
-        date.setMonth(parseInt(arr[1])-1);
-        date.setDate(parseInt(arr[2]));
+        let date = new Date(fecha);
         
         let d = date.getDay();
         let dia;
@@ -49,7 +45,7 @@
                 break;
         }
 
-        alert(`El dia de la semana para la fecha ${arr[0]}/${arr[1]}/${arr[2]} es: ${dia}`)
+        alert(`El dia de la semana para la fecha ${date.getFullYear()}/${date.getMonth()+1}/${date.getDate()} es: ${dia}`)
     </script>
 </body>
 </html>

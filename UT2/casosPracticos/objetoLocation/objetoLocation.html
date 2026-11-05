@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Document</title>
+</head>
+<body>
+    <p id="par"></p>
+    <button onclick="nuevoDocumento()">Nuevo doc</button>
+    <button onclick="recarga()">Recarga</button>
+    <button onclick="replace()">Replace</button>
+
+    <script>
+        "use strict";
+
+        //PROPIEDADES DEL OBJETO LOCATION
+        let texto = "";
+
+        //href: URL PAGINA
+        texto += "<br>Href: " + location.href;
+
+        //hostname: nombre del host
+        texto += "<br>Hostname: " + location.hostname;
+
+        //protocol: protocolo de la pagina
+        texto += "<br>Protocolo: " + location.protocol;
+
+        //hash: hash o ancla de la pagina
+        texto += "<br>Hash: " + location.hash;
+
+        //host: hostname y puerto
+        texto += "<br>Host: " + location.host;
+
+
+        //METODOS OBJETO LOCATION
+
+        //assign(url) asigna un nuevo documento a la pagina
+
+        function nuevoDocumento(){
+            location.assign("https://www.google.com");
+        }
+
+        //reload(): recargar la página
+
+        function recarga(){
+            location.reload();
+        }
+
+
+        //replace(<url>) sustituye una pagina por otra borrando el historial
+        function replace(){
+            location.replace("https://www.google.com");
+        }
+
+        document.getElementById("par").innerHTML = texto;
+
+    </script>
+</body>
+</html>

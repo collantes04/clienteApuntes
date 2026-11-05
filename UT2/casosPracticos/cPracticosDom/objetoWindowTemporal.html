@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Window temporal</title>
+</head>
+<body>
+    <p id="reloj"></p>
+    <script>
+        "use strict";
+        //EVENTOS DE TIEMPO
+
+        //setTimeout(funcion, milisegundos);
+
+        function saludo(){
+            alert("hola");
+        }
+
+        let int = setInterval(reloj, 1000);
+        
+        function reloj(){
+            let fecha = new Date();
+            document.getElementById("reloj").innerHTML = fecha.getSeconds();
+        }
+        
+    </script>
+
+    <button onclick="setTimeout(saludo, 3000)">Saludar</button>
+    <button onclick="sal = setTimeout(saludo, 3000)">Saludar con variable</button>
+    <button onclick="clearTimeout(sal)">Cancelar saludo con variable</button>
+    <button onclick="clearTimeout(int)">Cancelar reloj</button>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="pantalla"></p>
+
+    <script>
+        "use strict";
+
+        let texto = "";
+
+        texto += `<br>Ancho: ${screen.width}`;
+        texto += `<br>Alto: ${screen.height}`;
+
+        texto += `<br>Ancho sin barra: ${screen.availWidth}`;
+        texto += `<br>Alto sin barra: ${screen.availHeight}`;
+        
+        texto += `<br>Profundidad: ${screen.colorDepth}`;
+        texto += `<br>Resolucion: ${screen.pixelDepth}`;
+
+
+        document.getElementById("pantalla").innerHTML = texto; 
+        
+    </script>
+</body>
+</html>

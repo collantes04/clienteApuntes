@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Caso Practico 6</title>
+</head>
+<body>
+    <script>
+        "use strict";
+
+        let nac = new Date(prompt("Introduce tu fecha de nacimiento (año/mes/dia)"));
+        let ahora = new Date();
+        let anyos = ahora.getFullYear() - nac.getFullYear();
+        let meses = (ahora.getMonth() - nac.getMonth());
+        let dias = ahora.getDate() - nac.getDate();
+
+
+        /*Desfase de dias*/
+        if(dias < 0){
+            meses--;
+            /*Esto te da el mes anterior, al poner el dia 0 te da el 30 o 31 del mes anterior*/
+            let ultimoDiaMesAnt = new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
+            dias += ultimoDiaMesAnt;
+        }
+
+        /*Desfase de meses*/
+        if(meses < 0){
+            anyos--;
+            meses += 12;
+        }
+
+
+        alert(`${anyos} años, ${meses} meses y ${dias} dias`);
+    </script>
+</body>
+</html>

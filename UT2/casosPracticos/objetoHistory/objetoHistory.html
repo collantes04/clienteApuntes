@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Objeto History</title>
+</head>
+<body>
+    <script defer>
+        "use strict";
+
+        alert("URLs del historial: " + history.length);
+
+        //METODOS DE HISTORY
+
+        //back: carga la url anterior
+        function atras(){
+            history.back();
+        }
+
+        //forward: carga la URL siguiente
+        function adelante(){
+            history.forward();
+        }
+
+        //go(numero|url): me posiciona en una pagina concreta del historial
+        /*Si numero < 0 va hacia atras en un nº de paginas
+        Si numero > 0 va hacia delante en un nº de paginas
+        Si indicamos URL o parte de ella se irá a la página en concreto*/
+
+        function ir(){
+            let numero = prompt("Indica un número para moverte por el historial");
+            history.go(numero);
+        }
+    </script>
+
+
+    <button onclick="atras()">Atras</button>
+    <button onclick="adelante()">Adelante</button>
+    <button onclick="ir()">Ir a una pagina</button>
+</body>
+</html>
