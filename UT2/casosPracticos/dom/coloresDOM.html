@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Colores DOM</title>
+</head>
+<body>
+
+    <form action="">
+        <p><b>Selecciona un color para el fondo de pantalla</b></p>
+        <select name="" id="desplegable">
+            <option value="" disabled selected hidden>Selecciona un color</option>
+            <option value="red">Rojo</option>
+            <option value="blue">Azul</option>
+            <option value="yellow">Amarillo</option>
+            <option value="green">Verde</option>
+        </select>
+
+    </form>
+
+
+    <script>
+        "use strict";
+
+        function putBackground(){
+            
+            document.body.style.backgroundColor = getColor();
+        }
+
+        function getColor(){
+            return document.getElementById("desplegable").value;
+        }
+        
+        addEventListener("click", putBackground);
+    </script>
+</body>
+</html>

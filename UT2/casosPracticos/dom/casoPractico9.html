@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Buscar cadena</title>
+</head>
+<body>
+
+    <div>
+        <p>Introduzca la cadena a buscar: </p>
+        <input type="text" id="buscador">
+        <button id="buscar">Buscar</button>
+        <button id="siguiente">Siguiente</button>
+        <button id="parar">Parar</button>
+    </div>
+
+    <p id="parrafoLorem">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis corrupti laborum dolore aperiam, earum architecto exercitationem? Neque, incidunt ea esse ipsam perferendis asperiores qui delectus voluptatum placeat, est molestias ullam?
+        Minus laboriosam tempora ipsa officia harum placeat tempore provident ab assumenda aut esse, autem voluptatem, nostrum recusandae, minima vero aperiam laborum nemo eveniet dolorem! Quo adipisci id sit dolorem molestias.
+        Debitis temporibus ex corrupti soluta est accusamus, nesciunt, quaerat non magni praesentium rerum voluptate! Perspiciatis quam repellendus officiis corrupti maiores veniam molestias rerum, dicta autem placeat tempore sint magni modi?
+        Nam quam, eum velit ex dolorem officia dolores unde nemo tenetur eos non, eius temporibus similique aliquid labore doloribus? Facere dicta exercitationem atque perspiciatis repellat numquam doloribus blanditiis, neque qui!
+        Officia, accusantium labore! Laborum facilis odio amet omnis, vitae numquam hic illum dicta provident animi repudiandae accusantium ex nulla. Consequuntur sed rem esse maiores. Reiciendis blanditiis veniam vel soluta autem.
+        Quasi dolor beatae, ex ipsum labore reprehenderit. Culpa mollitia non nihil sunt consequuntur aliquam eligendi doloremque id? Saepe eligendi tempore aut minus impedit dolorem ea beatae. Neque magni est illum!
+        Consequatur harum hic numquam, cupiditate, eligendi animi ipsum laborum recusandae optio, laudantium unde? Repellendus blanditiis autem totam unde nemo beatae sint iure itaque officia alias? Repellendus deserunt et ducimus ab.
+        Vel, obcaecati animi? Debitis molestias minus autem in, fugit fugiat consequuntur quisquam, officiis alias veritatis nam hic magni, natus tempore exercitationem possimus. Necessitatibus ipsum ratione vel, ullam porro architecto beatae?
+        Nihil, quisquam, nostrum fugiat obcaecati quae assumenda sequi alias possimus iusto et doloremque explicabo voluptates quam, nisi rerum quasi minus quas iste. Eos, quas error. Animi hic ducimus aliquam consectetur!
+        Perspiciatis ratione rem dicta magni voluptatum dolores, fugiat veniam assumenda vitae provident? Accusantium, velit. Repudiandae eligendi velit quibusdam fuga obcaecati voluptate quas sit amet, deserunt quia quasi provident eum facilis?
+    </p>
+
+    <script defer>
+        "use strict";
+
+        let indice = 0;
+        let controlSiguiente = false; 
+
+        function buscarTexto(){
+            let p = document.getElementById("parrafoLorem");
+            let texto = p.textContent.trim();
+
+            let busqueda = busca();
+            const pRep = texto.replace(busqueda, `<mark>${busqueda}</mark>`);
+            p.innerHTML = pRep;
+            controlSiguiente = true;
+            
+        }
+
+        function ventana(t, b){
+            let i = t.indexOf(b, indice); //indice
+            let j = t.indexOf(b, i+b.length);
+
+            indice = j;
+
+        }
+
+        function busca(){
+            return document.getElementById("buscador").value;
+        }
+
+        function siguiente(){
+
+            if(controlSiguiente){
+                let p = document.getElementById("parrafoLorem");
+                let texto = p.textContent.trim();
+                
+                let busqueda = busca();
+                ventana(texto, busqueda);
+
+                if(indice < 0){
+                    buscarTexto();
+                    return;
+                }
+                const rep = texto.slice(0, indice) + `<mark>${busqueda}</mark>` + texto.slice(indice+busqueda.length, texto.length);
+                p.innerHTML = rep;
+            }
+
+
+        }
+
+        function parar(){
+            let p = document.getElementById("parrafoLorem");
+            p.innerHTML = p.textContent;
+            document.getElementById("buscador").value = "";
+            indice = 0;
+            controlSiguiente = false;
+        }
+
+        document.getElementById("buscar").addEventListener("click", buscarTexto);
+        document.getElementById("siguiente").addEventListener("click", siguiente);
+        document.getElementById("parar").addEventListener("click", parar);
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>DOM</title>
+</head>
+<style>
+     #resultado:empty{ display: none;}
+     #resultado{
+        display: flex;
+        width: fit-content;
+     }
+</style>
+<body>
+    
+    <ul id="listaEjemplo">
+        <li id="item1">Cádiz</li>
+
+        <li id="item2">Arcos</li>
+
+        <li id="item3">San Fernando</li>
+
+        <li id="item4">Jerez</li>
+    </ul>
+
+    <button style="background:yellow; padding: 10px;" onclick="extraerTexto()">Extraer contenido del texto</button>
+    <button style="background:blue; padding: 10px; color: white;" onclick="extraerHTML()">Extraer contenido del texto</button>
+
+    <div id="resultado" style="margin-top: 20px; padding: 10px; border: 1px solid gray;"></div> 
+
+    <script>
+        "use strict";
+
+        function extraerTexto(){
+            let contenido = document.getElementById("listaEjemplo").textContent;
+
+            document.getElementById("resultado").textContent = contenido;
+        }
+
+        function extraerHTML(){
+            let contenido = document.getElementById("listaEjemplo").innerHTML;
+            document.getElementById("resultado").innerText = contenido;
+        }
+    </script>
+</body>
+</html>
