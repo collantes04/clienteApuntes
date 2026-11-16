@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Actividad 1</title>
+</head>
+<style>
+    .botone{
+        display: flex;
+        flex-direction: row;
+    }
+</style>
+<body>
+
+    <div class="botones">
+        <input type="button" value="Imprimir" onclick="imprimir()">
+        <input type="button" value="Abrir ventana" onclick="abrirVentana()">
+
+    </div>
+
+    <p id="texto">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Iure iusto error doloribus laboriosam maiores quod facilis, cumque autem molestias corporis quia cupiditate neque voluptatibus voluptatem quisquam expedita unde quae amet.
+    Id libero quibusdam nobis qui vero laudantium, soluta molestias! Ut est non vero sapiente ipsam doloremque asperiores error dolores laudantium sed beatae, voluptatibus ipsa eos enim! Officiis similique facere illum?
+    Qui aut rem expedita veritatis inventore, architecto nemo. Nostrum, tempora doloremque! Corrupti ea amet, tempore ab autem tenetur similique accusamus pariatur doloremque dolorum corporis voluptas ipsum sunt temporibus fuga optio.
+    Tenetur eligendi laudantium, provident quis nihil magni commodi esse dolor modi vel consequatur error dignissimos quibusdam laboriosam ea mollitia sequi veniam! Adipisci, officia explicabo est quo aspernatur nostrum eos magni!
+    At, repudiandae ab id suscipit ratione eius ex vel voluptatibus voluptatum dolorum natus, tenetur fugit inventore fuga voluptas repellendus porro facilis itaque laudantium illo, iure minima? Neque fuga autem quo.</p>
+
+    <script defer>
+        "use strict";
+        let nuevaVentana;
+        function imprimir(){
+            nuevaVentana = window.print();
+        }
+
+        function cerrarVentana(){
+            nuevaVentana.close();
+        }
+
+        function abrirVentana(){
+            nuevaVentana = window.open("", "_blank", "toolbar = yes, top = 500, left = 500, width = 550, height = 500");
+            
+            const boton = document.createElement("button");
+            boton.textContent = "Cerrar ventana"
+            boton.onclick = cerrarVentana;
+            nuevaVentana.document.body.appendChild(boton);
+        }
+
+    </script>    
+</body>
+</html>

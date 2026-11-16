@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Webstorage - Session storage</title>
+</head>
+<body>
+
+    <button type="button" onclick="crear()">Crear</button>
+    <button type="button" onclick="mostrar()">Mostrar</button>
+    <button type="button" onclick="modificar()">Modificar</button>
+    <button type="button" onclick="eliminar()">Eliminar</button>
+    <script>
+        "use strict";
+
+        //window.sessionStorage : Almacena los datos durante la sesión. Al cerrar la ventana/navegador desaparece los datos
+        //window.localStorage: Almacena los datos sin fecha de expiracion
+        
+        function crear(){
+            localStorage.setItem("usuario", "Borja");
+        }
+
+        function mostrar(){
+            alert(localStorage.getItem("usuario"));
+        }
+
+        function modificar(){
+            localStorage.setItem("usuario", "Lucas");
+        }
+
+        function eliminar(){
+            localStorage.clear();
+        }
+
+    </script>
+</body>
+</html>
