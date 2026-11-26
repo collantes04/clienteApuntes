@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Caso práctico numeros</title>
+</head>
+<body>
+    <h1>Ejercicio 3: ¿Cuál es el primer número mayor que 10?</h1>
+    <p id="listan"></p>
+    <h3 id="result"></h3>
+    <script>
+        "use strict";
+        const arr = [3, 7, 12, 8, 20, 15];
+
+        document.getElementById("listan").textContent = arr.join(", ");
+
+        if (arr.find(f => f>10)) {
+            document.getElementById("result").textContent = `El primer número mayor a 10 es ${arr.find(f => f>10)}`;
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Ejercicio 4</title>
+</head>
+<body>
+    <h1>Ejercicio 4 ¿Quien es el primero mayor de 18?</h1>
+    <p id="arr"></p>
+    <span id="res"></span>
+
+    <script>
+        'use strict';
+        const edades = [12, 15, 17, 19, 22, 16];
+
+        let edadMayor = edades.find(edad => edad > 18);
+        let posicion = edades.findIndex(i => i > 18);
+
+        document.getElementById("arr").innerText = edades.join(", ");
+
+        if (posicion === -1) {
+            document.getElementById("res").innerText = `No hay personas mayores de 18 años.`
+        } else {
+            document.getElementById("res").innerText = `La primera persona mayor de 18 años está en el índice ${posicion}, y tiene ${edadMayor} años.`
+        }
+    </script>
+</body>
+</html>

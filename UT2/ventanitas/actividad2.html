@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Actividad 2</title>
+</head>
+<body>
+
+    <div style="border-style: solid; border-color: black; width: fit-content; padding: 5px;" id="hora">
+
+    </div> 
+    <br>
+    <div>
+        <input type="text" name="" id="horas" placeholder="HH:MM:SS">
+        <input type="button" value="Establecer alarma" onclick="establecer()">
+    </div>
+
+    <script>
+        "use strict";
+        let alarma = "";
+        
+        function establecer(){
+            alarma = document.getElementById("horas").value.trim();
+        }
+
+        function horaActual(){
+            return document.getElementById("hora").innerText = new Date().toLocaleTimeString();
+        }
+
+        function sumarMinutos(alarma, min){
+            let sp = alarma.split(":");
+            parseInt(sp);
+            console.log(sp)
+            const horasRet = new Date();
+            //No evalúo los desbordamientos de minutos, segundos y horas
+            //ya que setHours se encarga de ellos
+            horasRet.setHours(sp[0], parseInt(sp[1]) + min, sp[2]);
+            return horasRet.toLocaleTimeString();
+
+        }
+
+        function recargarReloj() {
+            let ahora = horaActual();
+
+            if (alarma === ahora) {
+                if (confirm("¿Quieres descansar un poco más?")) {
+                    alarma = sumarMinutos(alarma, 2);
+                    console.log(alarma);
+                }
+            }
+        }
+        
+        recargarReloj();
+        setInterval(recargarReloj, 1000);
+
+    </script>
+</body>
+</html>

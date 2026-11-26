@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Programa 2 - Cookies </title>
+</head>
+<body>
+
+    <p id="texto"></p>
+    <input type="button" value="Guardar datos en la cookie" onclick="guardarDatos()">
+    <input type="button" value="Borrar cookie" onclick="borrar()">
+    <script>
+        "use strict";
+        if (document.cookie === "") {
+            document.getElementById("texto").innerHTML = "Sin datos en las cookies"
+        } else {
+            document.getElementById("texto").innerHTML = `Datos actuales guardados en las cookies: ${document.cookie}`
+        }
+
+        function guardarDatos(){
+            //Como se puede ver se pueden guardar muchas preferencias dentro de las cookies al fin y al cabo
+            //yo lo he guardado como un string de prueba para la práctica
+            let datos = `Hostname: ${location.hostname} | Idioma: ${navigator.language} | Ancho: ${window.innerWidth} | Alto: ${window.innerHeight} | Fecha de guardado de la cookie: ${new Date().toLocaleString()} | Navegador: ${navigator.userAgent.replaceAll(";", ",")}`;
+            //el replaceAll es para que guarde al completo el userAgent ya que los ; hacian que la cookie se rayara y acabara el string en el primer ; que veia
+            //ya que los valores de las cookies acaban siempre en ;
+
+            //Establezco el contenido (mensaje) y la caducidad de la cookie (1h) 
+            // y configurada en todas las páginas del dominio
+            document.cookie = `datosUsuario=${datos}; max-age=3600; path=/`;
+            document.getElementById("texto").innerHTML = `Datos guardados en las cookies: ${document.cookie}`;
+        }
+        
+        function borrar(){
+            //borro la cookie quitando el contenido de mensaje (mensaje al final es el id o nombre de la cookie>)
+            document.cookie = "datosUsuario=; max-age=0; path=/";
+            document.getElementById("texto").innerHTML = "Sin datos en las cookies";
+
+        }
+
+                
+
+    </script>
+</body>
+</html>

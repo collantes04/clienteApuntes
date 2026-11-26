@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busqueda arrays</title>
+</head>
+<body>
+    <script>
+        "use strict";
+        const datos = ["manzanas", 80, "4 Borja Llovet", "javascript"];
+
+        console.log(datos.includes("manzana"));
+
+        console.log(datos.find(e => e.length < 12));
+
+        console.log(datos.find(e => (typeof(e) === "string" && datos[2] === e)));
+
+        console.log(datos.filter(e => e.length <= 10)) 
+        //filter crea un nuevo array con todo lo que cumpla la condicion
+    </script>
+</body>
+</html>

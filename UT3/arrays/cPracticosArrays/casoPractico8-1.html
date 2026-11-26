@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso Practico 8 - EJ 1</title>
+</head>
+<body>
+    <h1>Arrays con países</h1>
+    <span>Una vez que finalice el programa se mostrará los diferentes resultados</span>
+    <script>
+        "use strict";
+        let paises = ["ESPAÑA", "UCRANIA", "RUSIA", "LUXEMBURGO", "PORTUGAL"];
+        let op = -1;
+        while(op!== 6){
+            op = parseInt(prompt("Selecciona una opción:\n1.Mostrar número de países\n2.Mostrar lista de países\n3.Añadir un país\n4.Borrar un país\n5.Consultar un país\n6.Salir"));
+
+            if (op === 6) {
+                fin();
+                break;
+            }
+
+            switch (op) {
+                case 1:
+                    mostrarNumero();
+                break;
+
+                case 2:
+                    listadoP();
+                break;
+
+                case 3:
+                    anyadirP();
+                break;
+
+                case 4:
+                    borrarPais();
+                break;
+            }
+        }
+
+
+        function mostrarNumero(){
+            let div = document.createElement("div");
+            div.innerHTML = `<h1>Número de países</h1><p>El número actual de países es: ${paises.length}</p>`;
+            document.body.appendChild(div);
+        }
+
+        function fin(){
+            let div = document.createElement("div");
+            div.innerHTML = `<h1>Fin del programa</h1><p>Hasta pronto</p>`;
+            document.body.appendChild(div);
+        }
+
+        function listadoP(){
+            let div = document.createElement("div");
+            div.innerHTML = `<h1>Listado de países</h1><p>El número actual de países es: ${paises.join(", ")}</p>`;
+            document.body.appendChild(div);
+        }
+
+        function anyadirP(){
+            let paisAn = prompt("Introduce el nombre del país").toLocaleUpperCase();
+
+            paises.push(paisAn);
+
+            let div = document.createElement("div");
+            div.innerHTML = `<h1>País añadido: ${paisAn}</h1>`;
+            document.body.appendChild(div);
+        }
+
+        function borrarPais(){
+            let div = document.createElement("div");
+            let opcion = parseInt(prompt("1.Borrar del principio\n2.Borrar al final"));
+
+            if (opcion === 1) {
+                div.innerHTML = `<h1>País eliminado al principio: ${paises.shift()}</h1>`;
+                document.body.appendChild(div);
+
+            } else {
+                div.innerHTML = `<h1>País eliminado al final: ${paises.pop()}</h1>`;
+                document.body.appendChild(div);
+            }
+        }
+    </script>
+</body>
+</html>

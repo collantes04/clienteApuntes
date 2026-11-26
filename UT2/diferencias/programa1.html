@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Programa 1 - LocalStorage</title>
+</head>
+<body>
+    <h1 id="titulo"></h1>
+    <h1 id="contador" ></h1>
+    <input type="button" value="Incrementar" onclick="incrementar()">
+    <input type="button" value="Decrementar" onclick="decrementar()">
+    <input type="button" value="Logout" onclick="logout()">
+
+    <script>
+        "use strict";
+        let user;
+        while(true){
+                user = prompt("¿Como te llamas?");
+
+            if(user != null){
+                break;
+            }
+
+            alert("Introduce un nombre valido");
+        }
+
+        if(localStorage.getItem("visitas"+user) != null){
+            localStorage.setItem("visitas"+user, parseInt(localStorage.getItem("visitas"+user))+1);
+        } else if(localStorage.getItem("visitas"+user) == null) {
+            localStorage.setItem("visitas"+user, 0);
+        }
+
+        //crear sesion
+        localStorage.setItem("user"+user, user);
+        if(localStorage.getItem("contador"+user) == null){
+            sessionStorage.setItem("contador"+user, 0);
+        } else if(localStorage.getItem("contador"+user) !== 0){
+            sessionStorage.setItem("contador"+user, localStorage.getItem("contador"+user));
+        }
+
+        if(localStorage.getItem("visitas"+user) == 0){
+            document.getElementById("titulo").innerHTML = `¡Tu primera visita ${localStorage.getItem("user"+user)}!`;
+        } else {
+            document.getElementById("titulo").innerHTML = `¡Bienvenido/a de nuevo ${localStorage.getItem("user"+user)}!`;
+        }
+
+        function incrementar(){
+            sessionStorage.setItem("contador"+user, parseInt(sessionStorage.getItem("contador"+user))+1);
+            document.getElementById("contador").innerHTML = "Contador: " + sessionStorage.getItem("contador"+user);
+        }
+
+        function decrementar(){
+
+            sessionStorage.setItem("contador"+user, parseInt(sessionStorage.getItem("contador"+user))-1);
+            document.getElementById("contador").innerHTML = "Contador: " + sessionStorage.getItem("contador"+user);
+        }
+
+        function logout(){
+            localStorage.setItem("contador"+user, sessionStorage.getItem("contador"+user));
+            alert("Se ha cerrado la sesión de " + localStorage.getItem("user"+user));
+            sessionStorage.clear();
+        }
+
+        document.getElementById("contador").innerHTML = "Contador: " + sessionStorage.getItem("contador"+user);
+
+    </script>
+</body>
+</html>

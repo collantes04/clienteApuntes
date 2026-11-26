@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Caso práctico 5</title>
+</head>
+<body>
+    <h1>Ejercicio 1: ¿Está la naranja en la lista?</h1>
+    <p id="listafrutas"></p>
+    <h3 id="result"></h3>
+    <h3 id="result2"></h3>
+
+    <script>
+       "use strict";
+
+       const frutas = ["manzana", "pera", "plátano", "kiwi"];
+       document.getElementById("listafrutas").textContent = frutas.join(", ");
+
+       let encontrada = false;
+
+       for (const e of frutas) {
+            if(e === "naranja"){
+                encontrada = true;   
+            }
+       }
+
+        if (encontrada) {
+            document.getElementById("result").textContent = "Naranja SI está en el array";
+       } else {
+            document.getElementById("result").textContent = "Naranja NO está en el array";
+       }
+
+
+       //Buscar plátano y devolver en que posición está
+       //document.getElementById("result2").textContent = `Plátano está en la posición ${frutas.indexOf("plátano")}`;
+       let esPlatano = false;
+       let pos = -1;
+
+       for (const k in frutas) {
+            if (frutas[k] === "plátano") {
+                esPlatano = true;         
+                pos = k;
+                break;
+            }
+       }
+
+        if (pos != -1) {
+            document.getElementById("result2").textContent = `Plátano está en la posición ${pos}`;
+        } else {
+            document.getElementById("result2").textContent = `Plátano no está en la lista`;
+        }
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Caso practico 9 - Ej2</title>
+</head>
+<body>
+    <script>
+        "use strict";
+
+        let videojuego = {
+            titulo : "ARCH",
+            precio : 6,
+            unidades : 10,
+            descuento : 15,
+
+            precioFinal(){
+                let desc = (this.descuento/100)*this.precio;
+                return Math.abs(this.precio-desc);
+            },
+            vender(cantidad){
+                let cant = 0;
+                if (this.unidades === 0){
+                    return "No queda stock de este juego";
+                } else if(this.unidades < cantidad) {
+                    return "No hay suficientes unidades para la cantidad que quieres vender";
+                } else {
+                    this.unidades = this.unidades - cantidad;
+                }
+
+                return `Queda en stock despues de la venta ${this.unidades}`;
+            },
+            reponer(cantidad){
+                this.unidades += cantidad;
+                return `Cantidad de videojuegos tras la reposición ${this.unidades}`;
+            },
+            
+            mostrarInfo(){
+                return `${this.titulo}\n----------------\nPrecio: ${this.precio}€\nCantidad disponible: ${this.unidades} unidades\nDescuento disponible: ${this.descuento}%`
+            }
+        }
+
+        console.log(videojuego.mostrarInfo());
+        
+    </script>
+</body>
+</html>

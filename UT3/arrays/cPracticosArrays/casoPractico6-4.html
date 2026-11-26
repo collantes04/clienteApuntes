@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Ejercicio 4</title>
+</head>
+<body>
+    <p id="arrOg"></p>
+    <p id="arrN"></p>
+
+    <script>
+        "use strict";
+        const array = [10, 20, 30, 40, 50, 60, 70];
+        let arrayNuevo = array.slice();
+
+        let indice = arrayNuevo.indexOf(50);
+        arrayNuevo.splice(indice+1, 0, 10, 20);
+
+        document.getElementById("arrOg").innerHTML = `<h3 style="display:inline;">Array Original:</h3> <span>[${array.join(", ")}]</span>`;
+        document.getElementById("arrN").innerHTML = `<h3 style="display:inline;">Nuevo Array (10 y 20 copiados tras el 50):</h3> <span>[${arrayNuevo.join(", ")}]</span>`;
+    </script>
+</body>
+</html>

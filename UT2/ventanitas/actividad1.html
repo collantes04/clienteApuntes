@@ -17,6 +17,12 @@
     <div class="botones">
         <input type="button" value="Imprimir" onclick="imprimir()">
         <input type="button" value="Abrir ventana" onclick="abrirVentana()">
+        <input type="button" value="Abrir ventana y detenerla" onclick="abrirVentanaStop()">
+        <input type="button" value="Cerrar ventana nueva" onclick="cerrar()">
+        <input type="button" value="Dar foco a ventana nueva" onclick="darFoco()">
+        <input type="button" value="Quitar foco a ventana nueva" onclick="quitarFoco()">
+        <input type="button" value="Scroll to" onclick="scTo()">
+        <input type="button" value="Scroll by" onclick="scBy()">
 
     </div>
 
@@ -26,11 +32,14 @@
     Tenetur eligendi laudantium, provident quis nihil magni commodi esse dolor modi vel consequatur error dignissimos quibusdam laboriosam ea mollitia sequi veniam! Adipisci, officia explicabo est quo aspernatur nostrum eos magni!
     At, repudiandae ab id suscipit ratione eius ex vel voluptatibus voluptatum dolorum natus, tenetur fugit inventore fuga voluptas repellendus porro facilis itaque laudantium illo, iure minima? Neque fuga autem quo.</p>
 
+    <!--Para probar el scrollto y scrollby-->
+    <div style="height: 3000px;"></div>
     <script defer>
         "use strict";
         let nuevaVentana;
+
         function imprimir(){
-            nuevaVentana = window.print();
+            window.print();
         }
 
         function cerrarVentana(){
@@ -40,10 +49,85 @@
         function abrirVentana(){
             nuevaVentana = window.open("", "_blank", "toolbar = yes, top = 500, left = 500, width = 550, height = 500");
             
+            //creacion dinámica de los botones de la ventana emergente
             const boton = document.createElement("button");
+            const movTo = document.createElement("button");
+            const movBy = document.createElement("button");
+            const realTo = document.createElement("button");
+            const realBy = document.createElement("button");
+
+            movTo.textContent = "MoveTo";
+            movTo   .onclick = mvTo;
+
+            movBy.textContent = "MoveBy";
+            movBy.onclick = mvBy;
+
             boton.textContent = "Cerrar ventana"
             boton.onclick = cerrarVentana;
+
+            realTo.textContent = "ResizeTo";
+            realTo.onclick = rsTo;
+
+            realBy.textContent = "ResizeBy";
+            realBy.onclick = rsBy;
+
             nuevaVentana.document.body.appendChild(boton);
+            nuevaVentana.document.body.appendChild(movTo);
+            nuevaVentana.document.body.appendChild(movBy);
+            nuevaVentana.document.body.appendChild(realTo);
+            nuevaVentana.document.body.appendChild(realBy);
+        }
+
+        function abrirVentanaStop(){
+            nuevaVentana = window.open("https://iesfernandoaguilar.es/", "_blank" ,"toolbar = yes, top = 500, left = 500, width = 550, height = 500");
+
+            if (nuevaVentana) {
+                nuevaVentana.stop();
+            }
+        }
+
+        function cerrar(){
+            if (nuevaVentana) {
+                nuevaVentana.close()
+            }
+        }
+
+        function darFoco(){
+            //evaluar que la ventana que se cree esté creada
+            if (nuevaVentana) {
+                nuevaVentana.focus()
+            }
+        }
+
+        function quitarFoco(){
+            if(nuevaVentana){
+                nuevaVentana.blur();
+            }
+        }
+
+        function scTo(){
+            window.scrollTo(0, 1000);
+        }
+
+        function scBy(){
+            window.scrollBy(0, 10);
+
+        }
+
+        function mvTo(){
+            nuevaVentana.moveTo(500, 150);
+        }
+
+        function mvBy(){
+            nuevaVentana.moveBy(0, 50);
+        }
+
+        function rsTo(){
+            nuevaVentana.resizeTo(500, 500);
+        }
+
+        function rsBy(){
+            nuevaVentana.resizeBy(-50, 50);
         }
 
     </script>    
