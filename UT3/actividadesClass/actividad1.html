@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jose Antonio Sanchez Collantes - 2ºDAW">
+    <title>Actividad 1</title>
+</head>
+<body>
+    <h1>Actividad 1. Telefono</h1>
+    <div>
+        <h1 id="titulo"></h1>
+        <span id="toStr"></span>
+
+        <h1 id="titulo2"></h1>
+        <span id="toStr2"></span>
+
+        <h1 id="titulo3"></h1>
+        <span id="toStr3"></span>
+
+        <h1 id="titulo4"></h1>
+        <span id="toStr4"></span>
+
+    </div>
+    <script>
+        "use strict";
+
+        class TelefonoMovil{
+            constructor(marca, cpu, ram, almacenamiento, ancho, alto, numCamaras){
+                this.marca = marca;
+                this.cpu = cpu;
+                this.ram = ram;
+                this.almacenamiento = almacenamiento;
+                this.ancho = ancho;
+                this.alto = alto;
+                this.numCamaras = numCamaras;
+            }
+
+            toString(){
+                return `Modelo: ${this.modelo}\nCPU: ${this.cpu}\nRAM: ${this.ram}\nAlmacenamiento: ${this.almacenamiento}GB\nAncho: ${this.ancho}\nAlto: ${this.alto}\nNúmero de cámaras: ${this.numCamaras}`
+            }
+        }
+
+        let movil = new TelefonoMovil("OPPO", "Snapdragon 8 Gen 3", 12, 256, 70, 150, 3);
+        let movil2 = new TelefonoMovil("Google", "Tensor G4", 12, 256, 72, 152, 3);        
+        let movil3 = new TelefonoMovil("Samsung", "Exynos 2400", 8, 256, 75, 160, 4);
+        let movil4 = new TelefonoMovil("Xiaomi", "Snapdragon 8 Gen 3", 16, 512, 72, 155, 4);      
+
+        document.getElementById("titulo").innerText = movil.marca;
+        document.getElementById("toStr").innerText = movil.toString();
+
+        document.getElementById("titulo2").innerText = movil2.marca;
+        document.getElementById("toStr2").innerText = movil2.toString();
+
+        document.getElementById("titulo3").innerText = movil3.marca;
+        document.getElementById("toStr3").innerText = movil3.toString();
+
+
+        document.getElementById("titulo4").innerText = movil4.marca;
+        document.getElementById("toStr4").innerText = movil4.toString();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad rectangulo</title>
+</head>
+<body>
+    <script>
+        "use strict";
+
+        class Rectangulo{
+            constructor(ancho, alto){
+                this.ancho = ancho;
+                this.alto = alto;
+            }
+
+            calcularArea(){
+                return this.ancho*this.alto;
+            }
+
+            calcularPerimetro(){
+                return (2 * (this.ancho+this.alto));
+            }
+
+        }
+
+        let rec = new Rectangulo(6, 4);
+
+        console.log("Area: " + rec.calcularArea());
+        console.log("Perimetro: " + rec.calcularPerimetro());
+
+    </script>
+</body>
+</html>
