@@ -59,11 +59,11 @@ class Biblioteca{
 
     agregarPublicacion(publicacion){
         if (publicacion instanceof Publicacion) {
-            this._publicaciones.push(publicacion);
-            return publicacion;
-        } else {
-            return "No es una publicación";
-        }
+                this._publicaciones.push(publicacion);
+                return publicacion;
+            } else {
+                return "No es una publicación";
+            }
     }
 
     bucarPorAutor(autor){
